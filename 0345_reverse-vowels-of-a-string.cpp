@@ -1,64 +1,27 @@
-﻿#include <iostream>
-#include <vector>
-
-using namespace std;
-
-class Solution {
+﻿class Solution {
 public:
     string reverseVowels(string s) {
-        string vowels = "aeiouAEIOU";
 
         int left = 0;
         int right = s.size() - 1;
 
         while (left < right) {
-            while (left < right && vowels.find(s[left]) == string::npos)
+            while (left < right && !isVowel(s[left]))
                 left++;
-            while (left < right && vowels.find(s[right]) == string::npos)
+            while (left < right && !isVowel(s[right]))
                 right--;
 
-            if (left < right) {
-                swap(s[left], s[right]);
-                left++;
-                right--;
-            }
+            swap(s[left], s[right]);
+            left++;
+            right--;
         }
 
         return s;
     }
+
+private:
+    bool isVowel(char c) {
+        c = tolower(c);
+        return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u';
+    }
 };
-
-//class Solution {
-//public:
-//    string reverseVowels(string s) {
-//        string vowels = "aeiouAEIOU";
-//        string vow;
-//
-//        for (char c : s) {
-//            for (char v : vowels) {
-//                if (c == v) {
-//                    vow.push_back(c);
-//                    break;
-//                }
-//            }
-//        }
-//
-//        for (int i = 0; i < s.size(); i++) {
-//            for (char v : vowels) {
-//                if (s[i] == v) {
-//                    s[i] = vow.back();
-//                    vow.pop_back();
-//                    break;
-//                }
-//            }
-//        }
-//
-//        return s;
-//    }
-//};
-
-int main() {
-	//Solution solution;
-
-	return 0;
-}
