@@ -1,33 +1,24 @@
-﻿#include <iostream>
-#include <vector>
-
-using namespace std;
-
-class Solution {
+﻿class Solution {
 public:
     int maxArea(vector<int>& height) {
-        int ans = 0;
-
         int left = 0;
         int right = height.size() - 1;
+        int ans = 0;
 
         while (left < right) {
-            int l = right - left;
-            int h = min(height[left], height[right]);
-            ans = max(ans, l * h);
-
-            if (height[left] < height[right])
-                left++;
-            else
-                right--;
+            int minH = min(height[left], height[right]);
+            int x = (right - left) * minH;
+            
+            if (x > ans) {
+                ans = x;
+            } else {
+                if (height[left] < height[right])
+                    left++;
+                else
+                    right--;
+            }
         }
 
         return ans;
     }
 };
-
-int main() {
-	//Solution solution;
-
-	return 0;
-}
